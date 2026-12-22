@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CBA Web Components · Aviso +18</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6fa;color:#111a2e;font:15px/1.5 Arial,sans-serif;padding-bottom:20vh}header{padding:20px 6%;background:#fff;border-bottom:1px solid #e2e5eb;font-weight:700;letter-spacing:.03em}main{max-width:960px;margin:auto;padding:35px 20px}h1{font-size:clamp(26px,5vw,40px);line-height:1.1;margin:0 0 10px}p{color:#526174}section{background:#fff;border:1px solid #e2e5eb;border-radius:12px;padding:22px;margin:20px 0}h2{font-size:17px;margin:0 0 16px}.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end}label{display:grid;gap:5px;font-weight:600;font-size:13px}select,button{font:inherit;padding:9px 12px;border:1px solid #ccd2de;border-radius:7px;background:white;color:#111a2e}button{background:#5600b3;color:white;border-color:#5600b3;cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #a79bd1;outline-offset:2px}.game{min-height:210px;background:#101828;color:#d1d5db;display:grid;place-items:center;border-radius:10px;text-align:center;padding:20px}.game strong{display:block;font-size:19px;color:#fff}.status{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;font-variant-numeric:tabular-nums}.status span{background:#f2f4f7;border-radius:6px;padding:7px 10px}
+small{display:block;color:#526174}code{overflow-wrap:anywhere}
+</style></head><body>
+<header>Casino Buenos Aires Online · Web Components</header>
+<main><h1>Aviso de restricción de edad</h1><p>Entorno de prueba del banner fijo. No hay conexión con juegos ni cuentas reales.</p>
+<section><h2>Configuración de prueba</h2><div class="controls">
+<label>Sección simulada<select id="route"><option value="game">Juego</option><option value="home">Home</option></select></label>
+<label>Reactivación<select id="duration"><option value="10">10 segundos (prueba)</option><option value="1800">30 minutos (producción)</option></select></label>
+<button id="reset">Restablecer aviso</button></div>
+<div class="status"><span id="visibility">Estado: —</span><span id="countdown">Reactivación: —</span></div>
+</section>
+<section><h2>Vista simulada del sitio</h2><div class="game"><div><strong id="area">Área del juego</strong>El aviso se monta en la parte inferior de esta ventana.</div></div><p><small>Achicá la ventana o abrila desde el celular para revisar el diseño. Usá la flecha del banner para minimizarlo.</small></p></section>
+<p><small>Producción: altura 15% de la ventana visible, sin cierre definitivo, solo en <code>/es-ar/game/</code>. El aviso completo vuelve tras 30 minutos.</small></p></main>
+<script src="./aviso-18/banner.js" data-cba-demo="true"></script>
+<script>
+(function(){var api=window.CBAAviso18;var route=document.getElementById('route'),duration=document.getElementById('duration');function status(){var s=api.state();document.getElementById('visibility').textContent='Estado: '+(!s.visible?'Oculto':s.minimized?'Minimizado':'Desplegado');document.getElementById('countdown').textContent='Reactivación: '+(s.minimized?s.remainingSeconds+' s':'—');}
+route.onchange=function(){api.demo.setRoute(route.value==='game');document.getElementById('area').textContent=route.value==='game'?'Área del juego':'Home simulada';status();};duration.onchange=function(){api.demo.setSeconds(Number(duration.value));status();};document.getElementById('reset').onclick=function(){api.demo.reset();status();};api.demo.reset();status();setInterval(status,250);})();
+</script></body></html>

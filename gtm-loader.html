@@ -1,0 +1,13 @@
+<script>
+(function(){
+  var ASSET_URL = 'https://REEMPLAZAR-CON-HOST-APROBADO/aviso-18/banner.js';
+  if (window.CBAAviso18) { window.CBAAviso18.refresh(); return; }
+  if (location.origin !== 'https://caba.casinobuenosairesonline.bet.ar') return;
+  if (location.pathname.indexOf('/es-ar/game/') !== 0) return;
+  if (document.getElementById('cba-aviso18-loader')) return;
+  var s=document.createElement('script');s.id='cba-aviso18-loader';
+  s.src=ASSET_URL;s.async=true;
+  s.onerror=function(){s.remove();console.error('No se pudo cargar el aviso +18');};
+  (document.head||document.documentElement).appendChild(s);
+})();
+</script>
