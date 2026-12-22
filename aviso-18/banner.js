@@ -9,7 +9,7 @@ const CONFIG = Object.freeze({
   reopenSeconds: 1800,
   collapsible: true,
   storageKey: 'cba-aviso18-v1-until',
-  message: 'Está prohibida la participación de menores de edad',
+  message: 'Los juegos de apuestas en línea pueden generar problemas en tu salud',
   legal: 'EXCLUSIVO PARA MAYORES DE 18 AÑOS'
 });
 
